@@ -1,0 +1,42 @@
+{% extends 'master/header.html' %}
+{% load static %}
+{% block content %}
+
+<div class="container my-5">
+    <h2 class="text-center mb-4" style="color: #007bff;">Teachers List</h2>
+
+    <!-- Table to Display Teachers -->
+    <table class="table table-bordered table-striped">
+        <thead class="thead-dark" style="background-color: #045459; color: #ffcc00;">
+            <tr>
+                <th>Name</th>
+                <th>Phone Number</th>
+                <th>Email</th>
+                <th>Address</th>
+                <th>Subject</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for teacher in data %}
+            <tr style="transition: all 0.3s ease;">
+                <td>{{ teacher.Name }}</td>
+                <td>{{ teacher.phone_number }}</td>
+                <td>{{ teacher.Email }}</td>
+                <td>{{ teacher.Address }}</td>
+                <td>{{ teacher.Subject }}</td>
+                <td>
+                    <!-- Delete Button with Icon -->
+                    <a href="{% url 'tdelete' %}?teacher_id={{ teacher.teacher_id }}" 
+                       class="btn btn-danger btn-sm" 
+                       style="font-size: 0.9rem; padding: 5px 10px; border-radius: 5px;">
+                        <i class="fas fa-trash-alt"></i> Delete
+                    </a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% endblock content %}

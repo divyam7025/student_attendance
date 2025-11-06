@@ -1,0 +1,111 @@
+{% extends "student/header.html" %}
+{% block content %}
+{% load static %}
+
+<div class="container-fluid bg-gradient text-white text-center py-5" style="background: linear-gradient(135deg, #ff7f32, #ff5733);">
+  <h1 class="display-4 mt-3 fw-bold">Welcome back, {{ data.Name }}!</h1>
+  <p class="lead">Manage your profile and stay connected.</p>
+</div>
+
+<div class="container">
+  <div class="row justify-content-center">
+    <div class="col-lg-6 col-md-8 col-sm-12">
+
+      <div class="card shadow-lg border-0 rounded-4 mt-5">
+        <div class="card-header text-center bg-gradient text-white rounded-top" 
+          style="background: linear-gradient(135deg, #f39c12, #e67e22);">
+          <h5 class="m-0 fw-bold">Profile Details</h5>
+        </div>
+
+        <div class="card-body p-4">
+          {% if messages %}
+          <div class="alert-container">
+            {% for message in messages %}
+            <div class="alert alert-success alert-dismissible fade show" role="alert">
+              <strong>Success!</strong> {{ message }}
+              <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+            {% endfor %}
+          </div>
+          {% endif %}
+
+          <form action="{% url 'student_profile' %}" method="post" id="myform" enctype="multipart/form-data" onsubmit="return validateProfileForm()">
+            {% csrf_token %}
+
+            <div class="row g-4">
+              <div class="col-md-12 text-center">
+                
+              </div>
+
+              <div class="col-md-6">
+                <input type="hidden" value="{{ data.student_id }}" name="student">
+                <div class="form-floating">
+                  <input type="text" id="name" class="form-control shadow-sm" name="Name" value="{{ data.Name }}" placeholder="Name" required>
+                  <label for="name"><i class="fas fa-user"></i> Name</label>
+                </div>
+              </div>
+
+              <div class="col-md-6">
+                <div class="form-floating">
+                  <input type="text" id="phone" class="form-control shadow-sm" name="phone_number" value="{{ data.phone_number }}" placeholder="Phone Number" required>
+                  <label for="phone"><i class="fas fa-phone-alt"></i> Phone Number</label>
+                  <div id="phoneError" class="text-danger small"></div>
+                </div>
+              </div>
+
+              <div class="col-md-6">
+                <div class="form-floating">
+                  <input type="email" id="email" class="form-control shadow-sm" value="{{ data.Email }}" name="Email" placeholder="Email" required>
+                  <label for="email"><i class="fas fa-envelope"></i> E-mail</label>
+                  <div id="emailError" class="text-danger small"></div>
+                </div>
+              </div>
+
+              <div class="col-md-6">
+                <div class="form-floating">
+                  <textarea id="address" name="Address" class="form-control shadow-sm" placeholder="Address" rows="3" required>{{ data.Address }}</textarea>
+                  <label for="address"><i class="fas fa-map-marker-alt"></i> Address</label>
+                </div>
+              </div>
+            </div>
+
+            <div class="text-center mt-4">
+              <button type="submit" class="btn btn-lg px-5 text-white fw-bold shadow-lg" 
+                style="background: linear-gradient(135deg, #ff7f32, #f39c12); border: none;">
+                <i class="fas fa-save"></i> Update Profile
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script>
+  function validateProfileForm() {
+    let isValid = true;
+
+    const phone = document.getElementById('phone').value;
+    const phoneError = document.getElementById('phoneError');
+    phoneError.textContent = '';
+    if (!/^[6789]\d{9}$/.test(phone)) {
+      phoneError.textContent = 'Phone number must be 10 digits and start with 6, 7, 8, or 9.';
+      isValid = false;
+    }
+
+    const email = document.getElementById('email').value;
+    const emailError = document.getElementById('emailError');
+    emailError.textContent = '';
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailPattern.test(email)) {
+      emailError.textContent = 'Please enter a valid email address. (example@gmail.com)';
+      isValid = false;
+    }
+
+    return isValid; // Prevent form submission if validation fails
+  }
+</script>
+
+{% endblock %}

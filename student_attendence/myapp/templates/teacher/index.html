@@ -1,0 +1,56 @@
+{% extends "teacher/header.html" %}
+{% load static %}
+{% block content %}
+
+<div class="container-fluid" style="background-color: #f0f8ff;">
+  <div class="row justify-content-center py-5">
+    <!-- Left Sidebar (empty or for later content) -->
+    <div class="col-md-2">
+    </div>
+
+    <!-- Main Content -->
+    <div class="col-md-8">
+      <!-- Page Heading -->
+      <div class="text-center">
+        <h2 class="p-3" style="background-color: #045459; color: #ffcc00; font-size: 2.5rem; border-radius: 8px;">
+            Student Attendance Management
+        </h2>
+        <p class="mt-4" style="font-size: 1.2rem; color: #333;">
+          Welcome to the Online Attendance System. Track and manage student attendance effortlessly.
+        </p>
+      </div>
+
+      <!-- Main Buttons / Navigation -->
+      <div class="row justify-content-center mt-5">
+        <div class="col-md-4 mb-3">
+          <a href="{% url 'attendance_record' %}" class="btn btn-primary btn-lg w-100" style="font-size: 1.2rem; padding: 15px;">
+            <i class="fas fa-calendar-check"></i> Track Attendance
+          </a>
+        </div>
+        <div class="col-md-4 mb-3">
+          <a href="{% url 'student_list' %}" class="btn btn-success btn-lg w-100" style="font-size: 1.2rem; padding: 15px;">
+            <i class="fas fa-users"></i> View Students
+          </a>
+        </div>
+      </div>
+
+      <!-- Information Section -->
+      <div class="card mt-5 shadow-lg border-light">
+        <div class="card-body">
+          <h4 class="card-title text-center" style="color: #007bff;">How It Works</h4>
+          <ul style="font-size: 1.1rem;">
+            <li>Register students and track their attendance easily.</li>
+            <li>Mark attendance for each session, and keep track of absentees.</li>
+            <li>Generate reports and manage attendance seamlessly.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Sidebar (empty or for later content) -->
+    <div class="col-md-2">
+    </div>
+  </div>
+</div>
+
+{% endblock %}

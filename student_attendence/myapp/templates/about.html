@@ -1,0 +1,34 @@
+{% extends 'header.html' %}
+{% load static %}
+{% block content %}
+
+  <!-- Page Header Start -->
+  <div class="container-fluid bg-dark text-white py-5 mb-5">
+    <div class="container text-center">
+        <h1 class="display-4 mb-4 mt-5 text-light">About Us</h1>
+        <p class="lead">Learn more about Student Master and our mission to simplify student attendance management.</p>
+    </div>
+  </div>
+  <!-- Page Header End -->
+
+  <!-- About Start -->
+  <div class="container-fluid py-5">
+    <div class="container py-5">
+        <div class="row align-items-center">
+            <div class="col-lg-5">
+                <img class="img-fluid rounded mb-4 mb-lg-0" src="{% static 'user/img/about.jpg' %}" alt="">
+            </div>
+            <div class="col-lg-7">
+                <div class="text-left mb-4">
+                    <h5 class="text-primary text-uppercase mb-3" style="letter-spacing: 5px;">About Us</h5>
+                    <h1>Innovative Attendance Management</h1>
+                </div>
+                <p>Student Master is a cutting-edge platform designed to simplify and automate student attendance tracking. By leveraging modern technology, we aim to make attendance marking easy, accurate, and efficient. With real-time reports and automated features, our solution ensures that both teachers and students have a smooth experience.</p>
+                <a href="" class="btn btn-primary py-md-2 px-md-4 font-weight-semi-bold mt-2">Learn More</a>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- About End -->
+
+{% endblock content %}

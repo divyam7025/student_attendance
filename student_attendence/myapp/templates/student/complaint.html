@@ -1,0 +1,95 @@
+{% extends "student/header.html" %}
+{% load static %}
+{% block content %}
+
+<!-- Bootstrap CSS --> <div class="container-fluid p-0">
+    <div class="banner" style="background-image: url('{% static 'user/img/complaint1.webp' %}'); background-size: cover; background-position: center; height: 350px;">
+        <div class="banner-overlay d-flex justify-content-center align-items-center">
+            
+        </div>
+    </div>
+</div> 
+
+{% if messages %}
+<div id="messages-container" style="transition: opacity 1s ease-out;">
+    {% for message in messages %}
+        <h6 class="alert alert-success p-2 mb-3 rounded-3 shadow">{{ message }}</h6>
+    {% endfor %}
+</div>
+<script>
+    setTimeout(() => {
+        const container = document.getElementById('messages-container');
+        if (container) {
+            container.style.opacity = '0';
+            setTimeout(() => container.style.display = 'none', 1000); 
+        }
+    }, 1200);
+</script>
+{% endif %}
+
+<div class="container mt-5">
+    <div class="row">
+        
+        <!-- Feedback Form (Left Side) -->
+        <div class="col-lg-6 col-md-12 mb-4">
+            <div class="card shadow-lg border-0 rounded-4">
+                <div class="card-body">
+                    <h4 class="card-title text-center text-primary mb-4">Submit Your Complaint</h4>
+                    <form action="{% url 'student_complaint' %}" method="post">
+                        {% csrf_token %}
+                        
+                        <div class="mb-4">
+                            <textarea id="complaint" name="complaint" class="form-control" rows="6" placeholder="Type your complaint here..." required></textarea>
+                        </div>
+                        <div class="text-center">
+                            <button type="submit" class="btn btn-primary w-100 shadow-sm hover-effect">
+                                Submit Complaint
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Previous Complaints Table (Right Side) -->
+        <div class="col-lg-6 col-md-12">
+            <h3 class="text-center text-primary mb-4">Previous Complaints</h3>
+            <div class="card shadow-lg border-0 rounded-4">
+                <div class="card-body">
+                    {% if data %}
+                    <table class="table table-bordered table-hover table-striped">
+                        <thead class="bg-primary text-white">
+                            <tr>
+                                <th>Complaint</th>
+                                <th>Reply</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for complaint in data %}
+                                <tr>
+                                    <td>{{ complaint.complaint }}</td>
+                                    <td>
+                                        {% if complaint.reply %}
+                                            <div class="alert alert-success p-2 rounded shadow-sm">
+                                                {{ complaint.reply }}
+                                            </div>
+                                        {% else %}
+                                            <span class="text-muted">No reply yet</span>
+                                        {% endif %}
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                    {% else %}
+                        <div class="alert alert-light text-center">
+                            No complaints available yet.
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock content %}

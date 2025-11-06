@@ -1,0 +1,44 @@
+{% extends 'teacher/header.html' %}
+{% load static %}
+{% block content %}
+
+<div class="container my-5">
+    <h2 class="text-center mb-4">Parent List</h2>
+
+    <!-- Table to Display Parents -->
+    <table class="table table-bordered table-striped">
+        <thead class="thead-dark">
+            <tr>
+                <th>Parent Name</th>
+                <th>Student Name</th>
+                <th>Phone Number</th>
+                <th>Email</th>
+                <th>Address</th>
+                <th>Academic Year</th>
+                <th>Semester</th>
+                <th>Course</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for p_list in data %}
+            <tr>
+                <td>{{ p_list.Name }}</td>
+                <td>{{ p_list.student.Name }}</td>  <!-- Accessing student name -->
+                <td>{{ p_list.phone_number }}</td>
+                <td>{{ p_list.Email }}</td>
+                <td>{{ p_list.Address }}</td>
+                <td>{{ p_list.student.batch.academic_year }}</td>
+                <td>{{ p_list.student.semester.semester_number }}</td>
+                <td>{{ p_list.student.course.name }}</td>
+                <td>
+                   <a href="{% url 'delete_parent' %}?parent_id={{ p_list.parent_id }}">Delete</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+</div>
+
+{% endblock content %}

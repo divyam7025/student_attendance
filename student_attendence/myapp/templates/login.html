@@ -1,0 +1,49 @@
+{% extends 'header.html' %}
+{% load static %}
+{% block content %}
+
+<!-- Page Header Start -->
+<div class="container-fluid bg-dark text-white py-5 mb-5">
+    <div class="container text-center">
+        <h1 class="display-4 mb-4 mt-5 text-light">Login to Your Account</h1>
+        <p class="lead">Access your Student Master dashboard and manage attendance efficiently.</p>
+    </div>
+</div>
+<!-- Page Header End -->
+
+{% if messages %}
+<div class="alert alert-danger" id="alert-message">
+  {% for message in messages %}
+    <p>{{ message }}</p>
+  {% endfor %}
+</div>
+
+<script>
+  setTimeout(() => document.getElementById('alert-message').style.display = 'none', 3000);
+</script>
+{% endif %}
+
+<!-- Section: Design Block -->
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-6 col-md-8 col-sm-10">
+            <div class="card shadow-lg p-4 mb-5 bg-white rounded">
+                <h2 class="text-center mb-4">Login Now</h2>
+                <form action="{% url 'login_action' %}" method="post">
+                    {% csrf_token %}
+                    <div class="mb-3 position-relative">
+                        <i class="fa fa-user position-absolute" style="top: 10px; left: 10px; color: #6c757d;"></i>
+                        <input type="text" class="form-control pl-5" placeholder="User Name" name="username" required>
+                    </div>
+                    <div class="mb-3 position-relative">
+                        <i class="fa fa-lock position-absolute" style="top: 10px; left: 10px; color: #6c757d;"></i>
+                        <input type="password" class="form-control pl-5" placeholder="Password" name="password" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100">Login</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

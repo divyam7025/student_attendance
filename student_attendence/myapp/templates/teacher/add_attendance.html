@@ -1,0 +1,123 @@
+{% extends 'teacher/header.html' %}
+{% load static %}
+{% block content %}
+
+<div class="container">
+    <div class="card shadow-lg mt-4">
+        <div class="card-header bg-primary text-white text-center">
+            <h3>📋 Mark Attendance</h3>
+        </div>
+        <div class="card-body">
+            {% if messages %}
+            <div class="alert alert-success">
+                {% for message in messages %}
+                <p>{{ message }}</p>
+                {% endfor %}
+            </div>
+            {% endif %}
+
+            <!-- Attendance Form -->
+            <form method="POST" action="{% url 'mark_attendance' %}" class="mb-4">
+                {% csrf_token %}
+
+                <div class="row">
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            <label for="batch"><strong>🎓 Batch</strong></label>
+                            <select class="form-control" name="batch" id="batch" required>
+                                <option value="">Select Batch</option>
+                                {% for batch in batches %}
+                                <option value="{{ batch.batch_id }}" {% if batch.batch_id == selected_batch %}selected{% endif %}>
+                                    {{ batch.academic_year }}
+                                </option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            <label for="semester"><strong>📚 Semester</strong></label>
+                            <select class="form-control" name="semester" id="semester" required>
+                                <option value="">Select Semester</option>
+                                {% for semester in semesters %}
+                                <option value="{{ semester.semester_id }}" {% if semester.semester_id == selected_semester %}selected{% endif %}>
+                                    {{ semester.semester_number }}
+                                </option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            <label for="course"><strong>📖 Course</strong></label>
+                            <select class="form-control" name="course" id="course" required>
+                                <option value="">Select Course</option>
+                                {% for course in courses %}
+                                <option value="{{ course.course_id }}" {% if course.course_id == selected_course %}selected{% endif %}>
+                                    {{ course.name }}
+                                </option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="text-center mt-3">
+                    <button type="submit" class="btn btn-info btn-lg">
+                        🔍 Load Students
+                    </button>
+                </div>
+            </form>
+
+            <!-- Show students only if they exist -->
+            {% if students %}
+            <div class="card mt-4 shadow">
+                <div class="card-header bg-success text-white text-center">
+                    <h4>✅ Marks Students Attendance</h4>
+                </div>
+                <div class="card-body">
+                    <form method="POST" action="{% url 'mark_attendance' %}">
+                        {% csrf_token %}
+                        <input type="hidden" name="batch" value="{{ selected_batch }}">
+                        <input type="hidden" name="semester" value="{{ selected_semester }}">
+                        <input type="hidden" name="course" value="{{ selected_course }}">
+
+                        <div class="form-group">
+                            <label for="date"><strong>📅 Date</strong></label>
+                            <input type="date" name="date" id="date" class="form-control" required>
+                        </div>
+
+                        <!-- Students List -->
+                        <div class="mt-4">
+                            <h5>👨‍🎓 Mark Attendance:</h5>
+                            <div class="row">
+                                {% for student in students %}
+                                <div class="col-md-4">
+                                    <div class="form-check">
+                                        <input type="checkbox" class="form-check-input" name="status_{{ student.student_id }}" value="Present" id="status_{{ student.student_id }}">
+                                        <label class="form-check-label" for="status_{{ student.student_id }}">
+                                            {{ student.Name }}
+                                        </label>
+                                    </div>
+                                </div>
+                                {% endfor %}
+                            </div>
+                        </div>
+
+                        <!-- Submit Button -->
+                        <div class="text-center mt-4">
+                            <button type="submit" name="submit_attendance" class="btn btn-primary btn-lg">
+                                📤 Submit Attendance
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+{% endblock content %}

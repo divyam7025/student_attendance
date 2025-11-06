@@ -1,0 +1,114 @@
+{% extends 'teacher/header.html' %}
+{% load static %}
+{% block content %}
+
+<div class="container mt-4">
+    <div class="card shadow-lg">
+        <div class="card-header bg-primary text-white text-center">
+            <h3>📊 Attendance Records</h3>
+        </div>
+
+        <div class="card-body">
+            <!-- Filters for Batch, Semester, and Course -->
+            <div class="row">
+                <div class="col-md-4">
+                    <label for="batch">Select Batch:</label>
+                    <select class="form-control" id="batch" onchange="filterAttendance()">
+                        <option value="all">All Batches</option>
+                        {% for batch in batches %}
+                        <option value="{{ batch.batch_id }}" {% if batch.batch_id == selected_batch %}selected{% endif %}>
+                            {{ batch.academic_year }}
+                        </option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="col-md-4">
+                    <label for="semester">Select Semester:</label>
+                    <select class="form-control" id="semester" onchange="filterAttendance()">
+                        <option value="all">All Semesters</option>
+                        {% for semester in semesters %}
+                        <option value="{{ semester.semester_id }}" {% if semester.semester_id == selected_semester %}selected{% endif %}>
+                            {{ semester.semester_number }}
+                        </option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="col-md-4">
+                    <label for="course">Select Course:</label>
+                    <select class="form-control" id="course" onchange="filterAttendance()">
+                        <option value="all">All Courses</option>
+                        {% for course in courses %}
+                        <option value="{{ course.course_id }}" {% if course.course_id == selected_course %}selected{% endif %}>
+                            {{ course.name }}
+                        </option>
+                        {% endfor %}
+                    </select>
+                </div>
+            </div>
+
+            <!-- Attendance Records Table -->
+            <table class="table table-bordered table-hover mt-3">
+                <thead class="thead-dark">
+                    <tr>
+                        <th>📅 Date</th>
+                        <th>👨‍🎓 Student</th>
+                        <th>🎓 Batch</th>
+                        <th>📚 Semester</th>
+                        <th>📖 Course</th>
+                        <th>✅ Status</th>
+                    </tr>
+                </thead>
+                <tbody id="attendanceTable">
+                    {% for record in attendance_records %}
+                    <tr class="attendance-row" data-batch="{{ record.batch.batch_id }}" 
+                        data-semester="{{ record.semester.semester_id }}" 
+                        data-course="{{ record.course.course_id }}">
+                        <td>{{ record.date }}</td>
+                        <td>{{ record.student.Name }}</td>
+                        <td>{{ record.batch.academic_year }}</td>
+                        <td>{{ record.semester.semester_number }}</td>
+                        <td>{{ record.course.name }}</td>
+                        <td>
+                            {% if record.status == "Present" %}
+                            <span class="badge badge-success text-dark" >Present</span>
+                            {% elif record.status == "Absent" %}
+                            <span class="badge badge-danger text-dark">Absent</span>
+                            {% else %}
+                            <span class="badge badge-warning text-dark">Unknown</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- JavaScript for Filtering Attendance -->
+<script>
+    function filterAttendance() {
+        let selectedBatch = document.getElementById("batch").value;
+        let selectedSemester = document.getElementById("semester").value;
+        let selectedCourse = document.getElementById("course").value;
+
+        let rows = document.querySelectorAll(".attendance-row");
+
+        rows.forEach(row => {
+            let batch = row.getAttribute("data-batch");
+            let semester = row.getAttribute("data-semester");
+            let course = row.getAttribute("data-course");
+
+            // Check if the row matches selected batch, semester, and course
+            if ((selectedBatch === "all" || batch === selectedBatch) &&
+                (selectedSemester === "all" || semester === selectedSemester) &&
+                (selectedCourse === "all" || course === selectedCourse)) {
+                row.style.display = "";
+            } else {
+                row.style.display = "none";
+            }
+        });
+    }
+</script>
+
+{% endblock content %}

@@ -1,0 +1,77 @@
+{% extends 'master/header.html' %}
+{% load static %}
+{% block content %}
+
+<div class="container my-5">
+    <div class="row justify-content-between">
+        <!-- Form Section on Left Side -->
+        <div class="col-md-6">
+            {% if messages %}
+            <div class="alert alert-danger" id="alert-message">
+                {% for message in messages %}
+                    <p>{{ message }}</p>
+                {% endfor %}
+            </div>
+            <script>
+                setTimeout(() => document.getElementById('alert-message').style.display = 'none', 3000);
+            </script>
+            {% endif %}
+            
+            <div class="card shadow-lg" style="background-color: #e7f3f9; border-radius: 15px;">
+                <div class="card-header bg-info text-white text-center py-4" style="border-radius: 15px 15px 0 0;">
+                    <h3 class="mb-0">Add Batch</h3>
+                </div>
+                <div class="card-body">
+                    <form action="{% url 'add_batch' %}" method="POST">
+                        {% csrf_token %}
+                        <div class="form-group mt-3">
+                            <label for="inputAcademicYear" class="font-weight-bold text-primary">Academic Year</label>
+                            <input type="text" class="form-control" id="inputAcademicYear" name="academic_year" placeholder="Enter academic year" required>
+                        </div>
+                        <!-- Submit Button -->
+                        <div class="text-center mt-3">
+                            <button type="submit" class="btn btn-info btn-lg" style="border-radius: 30px; transition: 0.3s; width: 50%;">
+                                Submit
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Table Section on Right Side -->
+        <div class="col-md-5">
+            <div class="card shadow-lg" style="background-color: #e7f3f9; border-radius: 15px;">
+                <div class="card-header bg-info text-white text-center py-4" style="border-radius: 15px 15px 0 0;">
+                    <h3 class="mb-0">Existing Batches</h3>
+                </div>
+                <div class="card-body">
+                    <table class="table table-bordered table-striped table-hover">
+                        <thead class="thead-dark" style="background-color: #007bff; color: #ffffff;">
+                            <tr>
+                                <th>No</th>
+                                <th>Academic Year</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for i in batches %}
+                            <tr>
+                                <td>{{ forloop.counter }}</td>
+                                <td>{{ i.academic_year }}</td>
+                                <td>
+                                    <a href="{% url 'add_batch' %}?batch_id={{ i.batch_id }}" class="btn btn-danger btn-sm" style="border-radius: 20px; transition: 0.3s;">
+                                        Delete
+                                    </a>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock content %}

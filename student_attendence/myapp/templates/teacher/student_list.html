@@ -1,0 +1,43 @@
+{% extends 'teacher/header.html' %}
+{% load static %}
+{% block content %}
+
+<div class="container my-5">
+    <h2 class="text-center mb-4">Student List</h2>
+
+    <!-- Table to Display Medicines -->
+    <table class="table table-bordered table-striped">
+        <thead class="thead-dark">
+            <tr>
+                <th>Name</th>
+                <th>Phone Number</th>
+                <th>Email</th>
+                <th>Address</th>
+                <th>Academic Year</th>
+                <th>Semester</th>
+                <th>Course</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for s_list in data %}
+            <tr>
+                <td>{{ s_list.Name }}</td> 
+                <td>{{ s_list.phone_number }}</td>
+                <td>{{ s_list.Email }}</td> 
+                <td>{{ s_list.Address }}</td>
+                <td>{{s_list.batch.academic_year}}</td>
+                <td>{{s_list.semester.semester_number}}</td>
+                <td>{{s_list.course.name}}</td>
+                <td>
+                   <a href="{%  url 'sdelete' %}?student_id={{student_list.student_id}}">Delete</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+</div>
+
+
+{% endblock content %}

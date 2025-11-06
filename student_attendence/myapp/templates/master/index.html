@@ -1,0 +1,41 @@
+{% extends "master/header.html" %}
+{% load static %}
+{% block content %}
+
+<!-- Main Container -->
+<div class="container-fluid" style="background-color: #f4f4f4;">
+  <div class="row justify-content-center py-5">
+      <!-- Left Sidebar (empty or for later content) -->
+      <div class="col-md-2">
+      </div>
+
+      <!-- Main Content Area -->
+      <div class="col-md-8 text-center">
+          <!-- Page Heading -->
+          <h2 class="p-3 mb-4" style="background-color: #045459; color: #ffcc00; font-size: 2.5rem; border-radius: 8px;">
+              Student Attendance Online-Management
+          </h2>
+          <p class="lead" style="font-size: 1.2rem; color: #333;">
+              Welcome to the Online Attendance System. Track, manage, and monitor student attendance effortlessly.
+          </p>
+
+          <!-- Main Buttons / Navigation Section -->
+          <div class="row justify-content-center mt-4">
+              <div class="col-md-4 mb-3">
+                  <a href="{% url 'teacher_list' %}" class="btn btn-success btn-lg w-100" style="font-size: 1.2rem; padding: 15px;">
+                      <i class="fas fa-users"></i> View Teachers
+                  </a>
+              </div>
+          </div>
+
+          <!-- Information Card Section -->
+          
+      </div>
+
+      <!-- Right Sidebar (empty or for later content) -->
+      <div class="col-md-2">
+      </div>
+  </div>
+</div>
+
+{% endblock %}
